@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Heath Dental Practice | Premium Dental Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            900: '#0F172A', // Deep elegant navy
+                            800: '#1E293B',
+                            gold: '#C5A880', // Premium gold accent
+                            light: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Glassmorphism & Overlays */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-overlay {
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 40%, rgba(15, 23, 42, 0.2) 100%);
+        }
+        
+        /* Editorial Image Hover Effects */
+        .editorial-image-container {
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        .editorial-image {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .group:hover .editorial-image {
+            transform: scale(1.05);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* SPA Transitions */
+        .page-view {
+            display: none;
+            animation: fadePageIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadePageIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pricing Table Styling */
+        .fees-table tr { border-bottom: 1px solid #e2e8f0; transition: background-color 0.2s; }
+        .fees-table tr:hover { background-color: #f8fafc; }
+        .fees-table td { padding: 1.25rem 0.5rem; }
+    </style>
+</head>
+<body class="font-sans text-gray-600 antialiased bg-brand-light selection:bg-brand-gold selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <!-- Logo -->
+                <a href="#page-home" class="flex-shrink-0 flex items-center cursor-pointer group">
+                    <div class="text-2xl font-serif font-bold text-brand-900 tracking-tight flex flex-col leading-none">
+                        <span class="group-hover:text-brand-gold transition-colors duration-300">West Heath</span>
+                        <span class="text-[0.7rem] font-sans font-normal text-brand-gold tracking-[0.3em] uppercase mt-1">Dental Practice</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#page-about" class="nav-link text-sm font-medium tracking-wide text-brand-900 hover:text-brand-gold transition-colors">About Us</a>
+                    <a href="#page-treatments" class="nav-link text-sm font-medium tracking-wide text-brand-900 hover:text-brand-gold transition-colors">Treatments</a>
+                    <a href="#page-fees" class="nav-link text-sm font-medium tracking-wide text-brand-900 hover:text-brand-gold transition-colors">Fees & Plans</a>
+                    <a href="#contact" class="px-7 py-3.5 bg-brand-900 text-white text-sm font-medium tracking-wide hover:bg-brand-gold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Book Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+    
+        <!-- ========================================== -->
+        <!-- HOME PAGE VIEW                             -->
+        <!-- ========================================== -->
+        <div id="page-home" class="page-view active">
+            
+            <!-- Hero Section (Editorial Layout) -->
+            <section class="relative h-[95vh] min-h-[700px] flex items-center mt-0 pt-24 bg-brand-900 overflow-hidden">
+                <!-- Faded Image Background on the Right -->
+                <div class="absolute inset-0 z-0 flex justify-end">
+                    <img src="hero.png" onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0F172A/C5A880?text=Hero+Image'" alt="West Heath Dental Hero" class="w-full md:w-3/4 h-full object-cover object-right opacity-100" />
+                </div>
+                
+                <!-- Gradient Overlay: Solid Navy on left fading to transparent on right -->
+                <div class="absolute inset-0 z-0 bg-gradient-to-r from-brand-900 via-brand-900/95 md:via-brand-900/40 to-transparent"></div>
+                <!-- Extra dimming for mobile readability -->
+                <div class="absolute inset-0 z-0 bg-brand-900/30 md:hidden"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                    <div class="max-w-3xl reveal">
+                        <div class="inline-block border-l-2 border-brand-gold pl-4 mb-6">
+                            <p class="text-brand-gold font-medium tracking-[0.2em] uppercase text-xs">A New Standard of Care</p>
+                        </div>
+                        <h1 class="text-6xl md:text-8xl font-serif font-bold text-white leading-[1.1] mb-8">
+                            Inspiring<br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-200 italic font-normal">Confidence.</span>
+                        </h1>
+                        <p class="text-xl text-gray-300 mb-10 max-w-xl leading-relaxed font-light">
+                            An enviable reputation for quality and service in Birmingham. Experience the difference exceptional skill and modern technology can make.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-5">
+                            <a href="#contact" class="px-8 py-4 bg-brand-gold text-brand-900 text-center font-semibold tracking-wide hover:bg-white transition-colors duration-300">
+                                Discover Your Smile
+                            </a>
+                            <a href="#page-treatments" class="px-8 py-4 border border-white/30 text-white text-center font-medium hover:bg-white/10 transition-colors duration-300 backdrop-blur-sm">
+                                Explore Treatments
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features overlapping the hero -->
+            <section class="relative z-20 -mt-24 mb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card shadow-2xl p-8 md:p-12">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                        <div class="reveal md:pr-12">
+                            <i class="ph-light ph-shield-check text-4xl text-brand-gold mb-4"></i>
+                            <h3 class="text-lg font-serif font-bold text-brand-900 mb-2">16-Point Health Check</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Comprehensive preventative care designed to catch issues before they develop.</p>
+                        </div>
+                        <div class="reveal reveal-delay-1 pt-8 md:pt-0 md:px-12">
+                            <i class="ph-light ph-heartbeat text-4xl text-brand-gold mb-4"></i>
+                            <h3 class="text-lg font-serif font-bold text-brand-900 mb-2">Pain-Free Approach</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Advanced techniques to ensure comfort. Nervous patients are always welcome.</p>
+                        </div>
+                        <div class="reveal reveal-delay-2 pt-8 md:pt-0 md:pl-12">
+                            <i class="ph-light ph-star text-4xl text-brand-gold mb-4"></i>
+                            <h3 class="text-lg font-serif font-bold text-brand-900 mb-2">Established Excellence</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Trusted by generations of families for exceptional skill and lasting results.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Treatments Preview (Editorial Grid) -->
+            <section class="py-24 bg-brand-light overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                        <div class="max-w-2xl">
+                            <h2 class="text-5xl font-serif font-bold text-brand-900 mb-6">Signature Treatments</h2>
+                            <p class="text-gray-500 text-lg font-light">Bespoke care crafted with excellence. From routine hygiene to complete smile transformations.</p>
+                        </div>
+                        <a href="#page-treatments" class="mt-6 md:mt-0 flex items-center gap-2 text-brand-900 font-medium hover:text-brand-gold transition-colors uppercase tracking-widest text-xs border-b border-brand-900 pb-1">
+                            View Portfolio <i class="ph ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <!-- General / Tech -->
+                        <div onclick="window.location.hash='#page-treatments'" class="group cursor-pointer reveal">
+                            <div class="editorial-image-container aspect-[4/5] mb-6 relative">
+                                <div class="absolute inset-0 bg-brand-900/20 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <!-- PASTE YOUR IMAGE 5 (GENERAL/TECH) URL HERE vvv -->
+                                <img src="general.png" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0F172A/C5A880?text=General+Tech'" alt="General Dentistry" class="editorial-image w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-2">General Dentistry</h3>
+                            <p class="text-gray-500 text-sm mb-4">Foundation of health & hygiene</p>
+                        </div>
+
+                        <!-- Cosmetic -->
+                        <div onclick="window.location.hash='#page-treatments'" class="group cursor-pointer reveal reveal-delay-1 lg:mt-12">
+                            <div class="editorial-image-container aspect-[4/5] mb-6 relative">
+                                <div class="absolute inset-0 bg-brand-900/20 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <!-- PASTE YOUR IMAGE 3 (COSMETIC) URL HERE vvv -->
+                                <img src="cosmetic.png" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0F172A/C5A880?text=Cosmetic+Dentistry'" alt="Cosmetic Dentistry" class="editorial-image w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-2">Cosmetic Enhancements</h3>
+                            <p class="text-gray-500 text-sm mb-4">Veneers, whitening & bonding</p>
+                        </div>
+
+                        <!-- Restorative -->
+                        <div onclick="window.location.hash='#page-treatments'" class="group cursor-pointer reveal reveal-delay-2 lg:mt-24">
+                            <div class="editorial-image-container aspect-[4/5] mb-6 relative">
+                                <div class="absolute inset-0 bg-brand-900/20 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <!-- PASTE YOUR IMAGE 4 (RESTORATIVE) URL HERE vvv -->
+                                <img src="restorative.png" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0F172A/C5A880?text=Restorative+Dentistry'" alt="Restorative Dentistry" class="editorial-image w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-2">Restorative Care</h3>
+                            <p class="text-gray-500 text-sm mb-4">Implants, crowns & bridges</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABOUT PAGE VIEW                            -->
+        <!-- ========================================== -->
+        <div id="page-about" class="page-view">
+            <!-- Asymmetrical Header -->
+            <section class="pt-32 pb-16 bg-white px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal">
+                        <div class="inline-block border-l-2 border-brand-gold pl-4 mb-6">
+                            <p class="text-brand-gold font-medium tracking-[0.2em] uppercase text-xs">Our Philosophy</p>
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-serif font-bold text-brand-900 leading-tight mb-8">
+                            Dentistry, but make it <span class="italic text-brand-gold">exceptional.</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 font-light leading-relaxed mb-6">
+                            At West Heath Dental Practice, we believe that exceptional dentistry is a perfect blend of clinical excellence, modern technology, and compassionate care. 
+                        </p>
+                        <p class="text-lg text-gray-600 font-light leading-relaxed mb-8">
+                            Whether you are visiting us for a routine check-up or seeking a complete smile transformation, our established team takes the time to understand your unique needs. We don't just treat teeth; we care for people.
+                        </p>
+                        
+                        <div class="flex gap-8 border-t border-gray-100 pt-8">
+                            <div>
+                                <h4 class="font-serif font-bold text-4xl text-brand-900 mb-1">20+</h4>
+                                <p class="text-xs text-gray-500 uppercase tracking-widest">Years Exp.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-4xl text-brand-900 mb-1">5★</h4>
+                                <p class="text-xs text-gray-500 uppercase tracking-widest">Reviews</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editorial Image Block -->
+                    <div class="relative reveal reveal-delay-1">
+                        <div class="aspect-square bg-brand-100 editorial-image-container relative z-10 shadow-2xl">
+                            <!-- PASTE YOUR IMAGE 2 (CLINIC) URL HERE vvv -->
+                            <img src="clinic.png" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0F172A/C5A880?text=Clinic+Architecture'" alt="Clinic Interior" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Decorative element behind image -->
+                        <div class="absolute -bottom-8 -left-8 w-64 h-64 bg-brand-gold/10 -z-0"></div>
+                        <div class="absolute -top-8 -right-8 w-32 h-32 border border-brand-gold/30 -z-0"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meet The Team Section -->
+            <section class="py-24 bg-brand-light border-t border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                        <p class="text-brand-gold font-medium tracking-[0.2em] uppercase text-xs mb-4">Our Clinicians & Staff</p>
+                        <h2 class="text-5xl font-serif font-bold text-brand-900 mb-6">Meet The Team</h2>
+                        <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+                        
+                        <!-- Andrew -->
+                        <div class="group cursor-pointer reveal">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="andrew.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Andrew'" alt="Andrew Murphy" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Andrew Murphy</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Principal Dentist</p>
+                        </div>
+
+                        <!-- Suzanne -->
+                        <div class="group cursor-pointer reveal reveal-delay-1">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="suzanne.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Suzanne'" alt="Suzanne Gerri-Matough" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Suzanne Gerri-Matough</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Dental Surgeon</p>
+                        </div>
+
+                        <!-- Satvinder -->
+                        <div class="group cursor-pointer reveal reveal-delay-2">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="satvinder.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Satvinder'" alt="Satvinder Sangar" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Satvinder Sangar</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Dental Surgeon</p>
+                        </div>
+
+                        <!-- Emily -->
+                        <div class="group cursor-pointer reveal">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="emily.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Emily'" alt="Emily Hatfield" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Emily Hatfield</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Dental Surgeon</p>
+                        </div>
+
+                        <!-- Spencer -->
+                        <div class="group cursor-pointer reveal reveal-delay-1">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="spencer.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Spencer'" alt="Spencer Greening" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Spencer Greening</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Dental Surgeon</p>
+                        </div>
+
+                        <!-- Aimee -->
+                        <div class="group cursor-pointer reveal reveal-delay-2">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="aimee.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Aimee'" alt="Aimee Jones" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Aimee Jones</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Dental Nurse</p>
+                        </div>
+
+                        <!-- Janette -->
+                        <div class="group cursor-pointer reveal">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="janette.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Janette'" alt="Janette" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Janette</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Practice Manager</p>
+                        </div>
+
+                        <!-- Catherine -->
+                        <div class="group cursor-pointer reveal reveal-delay-1">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="catherine.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Catherine'" alt="Catherine" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Catherine</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Dental Nurse</p>
+                        </div>
+
+                        <!-- Mirabel -->
+                        <div class="group cursor-pointer reveal reveal-delay-2">
+                            <div class="editorial-image-container aspect-[3/4] mb-6 relative shadow-lg">
+                                <div class="absolute inset-0 bg-brand-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img src="mirabel.webp" onerror="this.onerror=null; this.src='https://placehold.co/600x800/0F172A/C5A880?text=Mirabel'" alt="Mirabel" class="editorial-image w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700">
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-1">Mirabel</h3>
+                            <p class="text-brand-gold font-medium tracking-[0.1em] uppercase text-xs">Receptionist</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TREATMENTS PAGE VIEW                       -->
+        <!-- ========================================== -->
+        <div id="page-treatments" class="page-view">
+             
+            <section class="pt-32 pb-16 bg-brand-light px-4 sm:px-6 lg:px-8 text-center reveal">
+                <p class="text-brand-gold font-medium tracking-[0.2em] uppercase text-xs mb-4">Our Services</p>
+                <h1 class="text-5xl md:text-6xl font-serif font-bold text-brand-900 mb-6">Crafting Perfect Smiles</h1>
+                <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+            </section>
+
+            <!-- Detailed Treatments -->
+            <section class="py-16 bg-brand-light">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32">
+                    
+                    <!-- Cosmetic (Image Left, Text Right) -->
+                    <div class="flex flex-col lg:flex-row gap-16 items-center reveal">
+                        <div class="w-full lg:w-1/2">
+                            <div class="aspect-[4/3] editorial-image-container shadow-2xl relative group">
+                                <!-- Reuse IMAGE 3 HERE vvv -->
+                                <img src="cosmetic.png" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/C5A880?text=Cosmetic+Dentistry'" alt="Cosmetic" class="editorial-image w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-brand-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/2 md:pr-12">
+                            <h2 class="text-4xl font-serif font-bold text-brand-900 mb-6">Cosmetic Dentistry</h2>
+                            <p class="text-gray-500 mb-8 leading-relaxed font-light text-lg">A beautiful smile builds confidence. We offer bespoke cosmetic solutions tailored to your features, ensuring natural-looking, stunning results.</p>
+                            <ul class="space-y-6">
+                                <li class="flex items-start gap-4">
+                                    <span class="text-brand-gold font-serif text-2xl leading-none">01</span>
+                                    <div>
+                                        <strong class="text-brand-900 block text-lg mb-1">Teeth Whitening</strong>
+                                        <span class="text-sm text-gray-500 font-light">Professional, safe, and highly effective whitening systems.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="text-brand-gold font-serif text-2xl leading-none">02</span>
+                                    <div>
+                                        <strong class="text-brand-900 block text-lg mb-1">Porcelain Veneers</strong>
+                                        <span class="text-sm text-gray-500 font-light">Ultra-thin porcelain shells designed to cover imperfections.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="text-brand-gold font-serif text-2xl leading-none">03</span>
+                                    <div>
+                                        <strong class="text-brand-900 block text-lg mb-1">Composite Bonding</strong>
+                                        <span class="text-sm text-gray-500 font-light">A non-invasive treatment to repair chips and close gaps.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Invisalign (Text Left, Image Right) -->
+                    <div class="flex flex-col lg:flex-row-reverse gap-16 items-center reveal">
+                        <div class="w-full lg:w-1/2">
+                            <div class="aspect-[4/3] editorial-image-container shadow-2xl relative group">
+                                <!-- PASTE YOUR IMAGE 6 (INVISALIGN) URL HERE vvv -->
+                                <img src="invisalign.png" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/C5A880?text=Invisalign+Aligners'" alt="Invisalign" class="editorial-image w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-brand-900/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/2 md:pl-12">
+                            <h2 class="text-4xl font-serif font-bold text-brand-900 mb-6">Invisalign® Clear Aligners</h2>
+                            <p class="text-gray-500 mb-8 leading-relaxed font-light text-lg">Straighten your teeth discreetly. As an Invisalign provider, we use state-of-the-art 3D scanning to plan your treatment.</p>
+                            <div class="grid grid-cols-2 gap-6 mb-10">
+                                <div class="bg-white p-6 border border-gray-100 shadow-sm">
+                                    <i class="ph-light ph-eye-slash text-3xl text-brand-gold mb-3"></i>
+                                    <p class="text-sm font-medium text-brand-900">Virtually Invisible</p>
+                                </div>
+                                <div class="bg-white p-6 border border-gray-100 shadow-sm">
+                                    <i class="ph-light ph-fork-knife text-3xl text-brand-gold mb-3"></i>
+                                    <p class="text-sm font-medium text-brand-900">Removable for eating</p>
+                                </div>
+                            </div>
+                            <a href="#page-fees" class="px-8 py-4 bg-brand-900 text-white text-sm font-medium hover:bg-brand-gold transition-colors inline-block tracking-wide">View Pricing</a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- FEES & PLANS PAGE VIEW                     -->
+        <!-- ========================================== -->
+        <div id="page-fees" class="page-view">
+             
+             <section class="pt-32 pb-16 bg-white px-4 sm:px-6 lg:px-8 text-center reveal">
+                <p class="text-brand-gold font-medium tracking-[0.2em] uppercase text-xs mb-4">Investment in Health</p>
+                <h1 class="text-5xl md:text-6xl font-serif font-bold text-brand-900 mb-6">Transparent Pricing</h1>
+                <div class="w-16 h-1 bg-brand-gold mx-auto mb-8"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto font-light">Following your consultation, you will be provided with a bespoke, written treatment plan detailing all costs before any treatment begins.</p>
+            </section>
+
+            <section class="py-16 bg-brand-light">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24">
+                        <!-- Fee Category 1 -->
+                        <div class="bg-white p-10 shadow-lg border-t-4 border-brand-900 reveal">
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-6">Routine Care</h3>
+                            <table class="w-full text-sm text-gray-600 fees-table">
+                                <tr>
+                                    <td class="font-light">New Patient Examination</td>
+                                    <td class="text-right font-semibold text-brand-900">£65.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Routine Examination</td>
+                                    <td class="text-right font-semibold text-brand-900">£45.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Hygiene Visit (30 mins)</td>
+                                    <td class="text-right font-semibold text-brand-900">£60.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Small X-Rays</td>
+                                    <td class="text-right font-semibold text-brand-900">£12.00</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Fee Category 2 -->
+                        <div class="bg-white p-10 shadow-lg border-t-4 border-brand-gold reveal reveal-delay-1 scale-105 transform z-10 relative">
+                            <div class="absolute top-0 right-0 bg-brand-gold text-white text-xs font-bold px-3 py-1 uppercase tracking-widest">Popular</div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-6">Cosmetic</h3>
+                            <table class="w-full text-sm text-gray-600 fees-table">
+                                <tr>
+                                    <td class="font-light">Teeth Whitening</td>
+                                    <td class="text-right font-semibold text-brand-900">£295.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Composite Bonding</td>
+                                    <td class="text-right font-semibold text-brand-900">from £150</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Porcelain Veneers</td>
+                                    <td class="text-right font-semibold text-brand-900">from £650</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Invisalign®</td>
+                                    <td class="text-right font-semibold text-brand-900">from £2,500</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Fee Category 3 -->
+                        <div class="bg-white p-10 shadow-lg border-t-4 border-brand-900 reveal reveal-delay-2">
+                            <h3 class="text-2xl font-serif font-bold text-brand-900 mb-6">Restorative</h3>
+                            <table class="w-full text-sm text-gray-600 fees-table">
+                                <tr>
+                                    <td class="font-light">White Fillings</td>
+                                    <td class="text-right font-semibold text-brand-900">from £95.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Root Canal</td>
+                                    <td class="text-right font-semibold text-brand-900">from £350.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Porcelain Crowns</td>
+                                    <td class="text-right font-semibold text-brand-900">from £550.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-light">Dental Implants</td>
+                                    <td class="text-right font-semibold text-brand-900">from £2,200</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Membership Plan Highlight (High End Banner) -->
+                    <div class="bg-brand-900 overflow-hidden flex flex-col md:flex-row shadow-2xl reveal">
+                        <div class="p-12 md:p-16 w-full md:w-3/5 text-white relative">
+                            <!-- Subtle background pattern -->
+                            <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #C5A880 25%, transparent 25%, transparent 75%, #C5A880 75%, #C5A880); background-size: 20px 20px;"></div>
+                            
+                            <h3 class="text-4xl font-serif font-bold mb-6 relative z-10">The Membership</h3>
+                            <p class="text-gray-300 mb-8 leading-relaxed font-light relative z-10">Spread the cost of your routine dental care with a simple monthly Direct Debit. Our members enjoy peace of mind, preventative care, and exclusive discounts.</p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8 relative z-10">
+                                <ul class="space-y-3 text-sm text-gray-300 font-light">
+                                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-gold"></i> 2 Examinations / yr</li>
+                                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-gold"></i> 2 Hygiene visits / yr</li>
+                                </ul>
+                                <ul class="space-y-3 text-sm text-gray-300 font-light">
+                                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-gold"></i> Routine X-Rays included</li>
+                                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-gold"></i> 10% off selected treatments</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-2/5 bg-brand-gold p-12 flex flex-col justify-center items-center text-center">
+                            <p class="text-brand-900 uppercase tracking-widest text-xs font-bold mb-2">Starting from</p>
+                            <h4 class="text-6xl font-serif font-bold text-brand-900 mb-2">£15<span class="text-3xl">.50</span></h4>
+                            <p class="text-brand-900/70 text-sm mb-8">per month</p>
+                            <a href="#contact" class="px-8 py-4 bg-brand-900 text-white font-medium hover:bg-white hover:text-brand-900 transition-colors w-full tracking-wide">
+                                Join Today
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="bg-brand-900 pt-24 pb-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
+                
+                <!-- Practice Info -->
+                <div>
+                    <h4 class="text-white font-serif font-bold text-2xl mb-6">West Heath</h4>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed font-light">Providing high-quality private and general dentistry to Birmingham in a welcoming, luxury environment.</p>
+                    <a href="#" class="text-brand-gold hover:text-white transition-colors"><i class="ph-light ph-facebook-logo text-3xl"></i></a>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-serif font-bold text-lg mb-6">Contact</h4>
+                    <ul class="space-y-6 text-gray-400 text-sm font-light">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-light ph-map-pin text-brand-gold text-xl mt-0.5"></i>
+                            <span>181 West Heath Road<br/>West Heath<br/>Birmingham B31 3HD</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="ph-light ph-phone text-brand-gold text-xl"></i>
+                            <span class="text-lg text-white">0121 475 3545</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-serif font-bold text-lg mb-6">Explore</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm font-light">
+                        <li><a href="#page-home" class="hover:text-brand-gold transition-colors">Home</a></li>
+                        <li><a href="#page-treatments" class="hover:text-brand-gold transition-colors">Treatments</a></li>
+                        <li><a href="#page-fees" class="hover:text-brand-gold transition-colors">Fees & Finance</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Emergencies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-white font-serif font-bold text-lg mb-6">Legal</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm font-light">
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Terms of use</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Privacy policy</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Complaints procedure</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-xs text-gray-500 leading-relaxed text-center font-light">
+                <p class="mb-4 max-w-4xl mx-auto">
+                    Tailored Smiles Services Limited trading as West Heath Dental Practice is an Appointed Representative of Chrysalis Finance Limited, which is authorised and regulated by the Financial Conduct Authority.
+                </p>
+                <p>&copy; 2026 West Heath Dental Practice. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === SPA Router Logic ===
+        function handleNavigation() {
+            let hash = window.location.hash || '#page-home';
+            if (!hash.startsWith('#page-')) return;
+
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const targetPage = document.querySelector(hash);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                // Re-trigger scroll animations on new page
+                setTimeout(initScrollAnimations, 100);
+            } else {
+                document.getElementById('page-home').classList.add('active');
+            }
+        }
+
+        window.addEventListener('hashchange', handleNavigation);
+        window.addEventListener('load', handleNavigation);
+
+        // === Scroll Reveal Animations (The "Wow" Factor) ===
+        function initScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            // Set up Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger when 10% visible
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                // Reset active class if switching pages
+                reveal.classList.remove('active');
+                observer.observe(reveal);
+            });
+            
+            // Immediately trigger for elements already in viewport on load
+            setTimeout(() => {
+                reveals.forEach(reveal => {
+                    const rect = reveal.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }, 100);
+        }
+
+        // Initialize on first load
+        window.addEventListener('DOMContentLoaded', initScrollAnimations);
+    </script>
+</body>
+</html>
